@@ -1,0 +1,248 @@
+/* The Last Teahouse — layout, hotspots, dialogue box, inventory strip. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #17101c;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#stage {
+  position: relative;
+  width: 1280px;
+  height: 720px;
+  margin: 0 auto;
+  background: #241a2e;
+  overflow: hidden;
+}
+
+#scene {
+  display: block;
+  width: 1280px;
+  height: 560px;
+}
+
+/* ---- hotspots: visible, usable-looking, glowing on hover ---- */
+
+.hotspot {
+  position: absolute;
+  border: 2px dashed rgba(255, 214, 130, 0.55);
+  border-radius: 14px;
+  background: rgba(255, 214, 130, 0.07);
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  background: rgba(255, 214, 130, 0.22);
+  border-color: #ffd682;
+  border-style: solid;
+  box-shadow: 0 0 24px rgba(255, 214, 130, 0.65);
+  outline: none;
+}
+
+.hotspot-label {
+  position: absolute;
+  left: 50%;
+  bottom: 6px;
+  transform: translateX(-50%);
+  padding: 2px 10px;
+  border-radius: 10px;
+  background: rgba(20, 12, 28, 0.78);
+  color: #ffe9b0;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+#hs-shelf {
+  left: 56px;
+  top: 66px;
+  width: 272px;
+  height: 268px;
+}
+
+#hs-kettle {
+  left: 898px;
+  top: 268px;
+  width: 190px;
+  height: 164px;
+}
+
+#hs-guestTable {
+  left: 828px;
+  top: 432px;
+  width: 428px;
+  height: 122px;
+}
+
+/* ---- bottom bar: dialogue + inventory ---- */
+
+#hud {
+  display: flex;
+  gap: 12px;
+  height: 160px;
+  padding: 12px;
+  background: #1d1426;
+}
+
+#dialogue {
+  flex: 1 1 auto;
+  padding: 12px 16px;
+  border: 1px solid #5b4632;
+  border-radius: 10px;
+  background: #2c2118;
+  color: #f3e6c8;
+}
+
+#speaker {
+  margin: 0 0 4px;
+  color: #ffd682;
+  font-size: 13px;
+  font-style: italic;
+  letter-spacing: 0.06em;
+}
+
+#dialogue-line {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+#choices {
+  margin-top: 10px;
+}
+
+#choices button {
+  margin-right: 8px;
+  padding: 6px 14px;
+  border: 1px solid #ffd682;
+  border-radius: 16px;
+  background: #4a3421;
+  color: #ffe9b0;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+#choices button:hover {
+  background: #6b4c2e;
+}
+
+#inventory {
+  flex: 0 0 330px;
+  padding: 10px 14px;
+  border: 1px solid #5b4632;
+  border-radius: 10px;
+  background: #2c2118;
+  color: #f3e6c8;
+}
+
+#inventory h2 {
+  margin: 0 0 6px;
+  color: #ffd682;
+  font-size: 14px;
+  font-weight: normal;
+  font-style: italic;
+  letter-spacing: 0.08em;
+}
+
+#inventory-items {
+  display: flex;
+  gap: 10px;
+  min-height: 64px;
+}
+
+.inventory-slot {
+  width: 76px;
+  height: 76px;
+  border: 1px solid #6b543a;
+  border-radius: 8px;
+  background: #241a12;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.inventory-slot.selected {
+  border-color: #ffd682;
+  box-shadow: 0 0 12px rgba(255, 214, 130, 0.7);
+}
+
+.inventory-slot canvas {
+  display: block;
+  width: 66px;
+  height: 56px;
+}
+
+.inventory-slot span {
+  display: block;
+  color: #ffe9b0;
+  font-size: 11px;
+  text-align: center;
+}
+
+#inventory-hint {
+  margin: 6px 0 0;
+  color: #c9b48a;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ---- ending card ---- */
+
+#ending {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 9, 24, 0.72);
+}
+
+#ending[hidden] {
+  display: none;
+}
+
+#ending-card {
+  width: 560px;
+  padding: 28px 32px;
+  border: 1px solid #ffd682;
+  border-radius: 14px;
+  background: #2c2118;
+  color: #f3e6c8;
+  text-align: center;
+}
+
+#ending-card h2 {
+  margin: 0 0 10px;
+  color: #ffd682;
+  font-size: 30px;
+}
+
+#ending-card p {
+  margin: 0 0 18px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+#play-again {
+  padding: 8px 22px;
+  border: 1px solid #ffd682;
+  border-radius: 18px;
+  background: #4a3421;
+  color: #ffe9b0;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#play-again:hover {
+  background: #6b4c2e;
+}

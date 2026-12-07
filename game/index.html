@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>The Last Teahouse — a point and click game</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="scene" width="1280" height="560" aria-label="The teahouse at dusk"></canvas>
+
+  <!-- Three hotspots. Each is a real button over the painted scene: it glows
+       on hover, changes the cursor, and answers with a dialogue line. -->
+  <button class="hotspot" id="hs-shelf" type="button" aria-label="Tea shelf and cabinet">
+    <span class="hotspot-label">Tea shelf</span>
+  </button>
+  <button class="hotspot" id="hs-kettle" type="button" aria-label="Kettle on the stove">
+    <span class="hotspot-label">Kettle</span>
+  </button>
+  <button class="hotspot" id="hs-guestTable" type="button" aria-label="Guest table">
+    <span class="hotspot-label">Guest table</span>
+  </button>
+
+  <div id="hud">
+    <div id="dialogue" aria-live="polite">
+      <p id="speaker">Mira, keeper of the Last Teahouse</p>
+      <p id="dialogue-line">Welcome to the Last Teahouse. One guest, one last cup — and I seem to have misplaced the moonpetal tea.</p>
+      <div id="choices"></div>
+    </div>
+    <div id="inventory">
+      <h2>Satchel</h2>
+      <div id="inventory-items"></div>
+      <p id="inventory-hint">Click an object, then a hotspot. Keys 1–3 work too.</p>
+    </div>
+  </div>
+
+  <noscript><p style="color: #f3e6c8; padding: 12px;">The Last Teahouse needs JavaScript to play.</p></noscript>
+
+  <div id="ending" hidden>
+    <div id="ending-card">
+      <h2>Closing time</h2>
+      <p>The fox guest finishes the last cup, the lantern burns warm, and Willow Lane falls quiet. Thank you for playing The Last Teahouse.</p>
+      <button id="play-again" type="button">Play again</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/scene.js"></script>
+<script src="js/hotspots.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/inventory.js"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
